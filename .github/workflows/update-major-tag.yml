@@ -1,5 +1,7 @@
-name: Update v1 Tag
+name: Update Major Tag
 
+# VERSION 严格递增合并到 main 时，按 VERSION 主版本号移动对应浮动标签：
+# 1.*.* -> v1，2.*.* -> v2，依此类推。
 on:
   push:
     branches: [main]
@@ -8,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: Force moving v1 even if VERSION did not increase
+        description: Force moving the major tag even if VERSION did not increase
         required: false
         type: boolean
         default: false
@@ -17,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-v1-tag
+  group: update-major-tag
   cancel-in-progress: false
 
 jobs:
@@ -42,7 +44,7 @@ jobs:
               print("OK", f)
           PY
 
-      - name: Update v1 tag
+      - name: Update major tag
         env:
           FORCE: ${{ inputs.force }}
-        run: bash .github/scripts/update-v1-tag.sh
+        run: bash .github/scripts/update-major-tag.sh

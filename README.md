@@ -1,39 +1,41 @@
 # PraxiGEN 默认社区健康文件
 
-本仓库是 `PraxiGEN` 账号的默认社区健康文件仓库，为账号下未自带对应文件的仓库统一提供 Issue / PR 模板。
+PraxiGEN 账号的默认社区健康文件与统一 CI 仓库：未自带对应文件的仓库自动继承模板，CI 通过薄壳 caller 复用本仓库的可复用工作流。
 
-This repository provides the default community health files for the `PraxiGEN` account, shared by any repository that does not define its own.
+Default community health files and shared CI workflows for the `PraxiGEN` account. Repositories inherit these files unless they provide their own, and reuse the workflows via thin callers.
 
 ## 包含内容 / Contents
 
-| 文件 | 说明 |
+| 路径 | 说明 |
 |---|---|
-| `.github/ISSUE_TEMPLATE/bug_report.yml` | 问题报告表单 |
-| `.github/ISSUE_TEMPLATE/feature_request.yml` | 功能建议表单 |
-| `.github/ISSUE_TEMPLATE/config.yml` | 模板选择器配置（禁用空白 Issue） |
-| `.github/PULL_REQUEST_TEMPLATE.md` | PR 描述模板 |
-| `SECURITY.md` | 安全策略（私密漏洞报告指引） |
-| `CONTRIBUTING.md` | 贡献指南（Issue / PR 约定） |
-| `SUPPORT.md` | 获取支持的渠道说明 |
+| `.github/ISSUE_TEMPLATE/` | Issue 表单（问题报告、功能建议，禁用空白 Issue） |
+| `.github/PULL_REQUEST_TEMPLATE.md` | PR 模板 |
+| `SECURITY.md` / `CONTRIBUTING.md` / `SUPPORT.md` | 安全策略 / 贡献指南 / 支持说明 |
 | `default.json` | Renovate 中央预设（各仓 `extends` 引用） |
-| `renovate-config.json` | Renovate onboarding 别名预设（转发至 `default.json`，供新仓库自动发现） |
-| `renovate.json` | 本仓库自身的 Renovate 配置（自举继承中央预设，更新 `uses:` 中的 action 版本） |
-| `VERSION` | 本仓库版本号（semver，初始 `0.1.0`，只增不减），递增后自动移动 `v1` 标签 |
+| `renovate-config.json` | Renovate onboarding 自动发现入口，转发至 `default.json` |
+| `renovate.json` | 本仓库自身的 Renovate 配置 |
+| `.github/workflows/` | 账号统一 CI 可复用工作流，见[工作流说明](.github/workflows/README.md) |
 
 ## 生效规则 / How it works
 
-- 仓库**自带**同类文件时优先使用自带文件；`ISSUE_TEMPLATE` 更严格——仓库自己的 `.github/ISSUE_TEMPLATE` 目录下只要有任意文件（含 `config.yml`），默认 Issue 模板整体不生效。
+- 仓库自带同名文件时优先使用自带文件；`.github/ISSUE_TEMPLATE/` 为目录级覆盖——仓库内该目录有任意文件即不再继承默认 Issue 模板。
 - 默认文件不进入各仓库的克隆、打包与下载。
-- Issue 模板中使用的 `enhancement` 标签需在目标仓库中已存在。
-- 统一 CI 可复用工作流也托管在本仓库的 `.github/workflows/` 下（`on: workflow_call`），各仓库通过薄壳 caller 调用，例如 `uses: PraxiGEN/.github/.github/workflows/pr-validate.yml@v1`。
+- Issue 模板使用 `enhancement` 标签，目标仓库需已存在该标签。
+- 修改本仓库文件即对所有继承仓库生效；改动 Issue / PR 模板前确认措辞对集成与卡片两类仓库均适用。
 
-## 修改默认模板 / Changing defaults
+## 统一 CI / Shared workflows
 
-直接修改本仓库文件即可生效于所有未覆盖默认文件的仓库；改动前请确认对集成与卡片两类仓库的措辞均适用。
+各仓库只保留薄壳 caller，引用本仓库的可复用工作流：
 
-## Renovate 中央预设 / Central Renovate preset
+```yaml
+uses: PraxiGEN/.github/.github/workflows/<file>.yml@v1
+```
 
-各仓库的 Renovate 配置只需引用本仓库根目录的 `default.json`：
+工作流清单、caller 所需事件与权限、调用示例见 [`.github/workflows/README.md`](.github/workflows/README.md)。
+
+## Renovate 预设 / Renovate preset
+
+各仓库的 `renovate.json`：
 
 ```json
 {
@@ -41,15 +43,10 @@ This repository provides the default community health files for the `PraxiGEN` a
 }
 ```
 
-如个别仓库需要偏离（例如忽略某些依赖），在自身配置中追加覆盖项即可。
+规则统一在 `default.json` 维护，个别仓库可在自身配置中追加覆盖项；`renovate-config.json` 供 Renovate onboarding 自动发现并转发到 `default.json`；本仓库自身的 `renovate.json` 用于升级可复用工作流中的 action 版本。
 
-- **新仓库 onboarding 自动发现**：Renovate 首次 onboarding 某个仓库时，会自动查找账号下 `.github` 仓库中的 `renovate-config.json`，因此新仓库会被自动建议 `extends: ["local>PraxiGEN/.github:renovate-config"]`；本仓库该文件仅转发到 `default.json`，配置仍只在 `default.json` 一处维护。
-- **本仓库自身**：根目录 `renovate.json` 同样继承 `github>PraxiGEN/.github`，用于自动升级可复用工作流中 `uses:` 引用的 action 版本。
+## 版本与标签 / Version & tags
 
-## 版本与 v1 标签 / Version & v1 tag
-
-- 根目录 `VERSION` 记录中心仓版本（初始 `0.1.0`，必须严格递增，不能回退或保持不变地重发）。
-- 各仓库的可复用工作流引用 `@v1`（浮动主版本标签）。修改 `.github/workflows/` 后，**提升 `VERSION` 并合并到 `main`**，`Update v1 Tag` 工作流会校验所有工作流 YAML 并把 `v1` 移到该提交；不提升 `VERSION` 的模板/文档改动不会移动 `v1`。
-- 需要手动重打时，在 Actions 里运行 `Update v1 Tag`（`workflow_dispatch`），`force=true` 可在 `VERSION` 未递增时强制移动。
-- 破坏性变更（改/删必填 input、改 caller 事件或权限等）：不要靠移动 `v1`，应新建 `v2` 标签并让各仓库逐步迁移；`v1` 保持指向旧提交。
-- 实现：`.github/workflows/update-v1-tag.yml` + `.github/scripts/update-v1-tag.sh`。
+- 修改 `.github/workflows/` 后提升 `VERSION` 并合并到 `main`：`Update Major Tag` 工作流校验 YAML，并移动主版本对应的浮动标签（`1.*.*` → `v1`、`2.*.*` → `v2`）；模板 / 文档改动无需提升，也不移动标签。
+- 破坏性变更（改必填 input、改 caller 事件或权限等）提升主版本（如 `1.4.0` → `2.0.0`）：自动创建新 `vN` 标签并冻结旧标签，各仓库再逐步迁移 `@vN`。
+- 手动兜底：在 Actions 中运行 `Update Major Tag`（`workflow_dispatch`，`force=true` 可强制移动当前主版本标签）。
