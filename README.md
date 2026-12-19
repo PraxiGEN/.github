@@ -15,7 +15,6 @@ Default community health files and shared CI workflows for the `PraxiGEN` accoun
 | `renovate-config.json` | Renovate onboarding 自动发现入口，转发至 `default.json` |
 | `renovate.json` | 本仓库自身的 Renovate 配置 |
 | `.github/workflows/` | 账号统一 CI 可复用工作流，见[工作流说明](.github/workflows/README.md) |
-| `VERSION` | 仓库版本号（当前 `1.0.0`，只增不减） |
 
 ## 生效规则 / How it works
 
