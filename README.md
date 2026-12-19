@@ -46,10 +46,10 @@ This repository provides the default community health files for the `PraxiGEN` a
 - **新仓库 onboarding 自动发现**：Renovate 首次 onboarding 某个仓库时，会自动查找账号下 `.github` 仓库中的 `renovate-config.json`，因此新仓库会被自动建议 `extends: ["local>PraxiGEN/.github:renovate-config"]`；本仓库该文件仅转发到 `default.json`，配置仍只在 `default.json` 一处维护。
 - **本仓库自身**：根目录 `renovate.json` 同样继承 `github>PraxiGEN/.github`，用于自动升级可复用工作流中 `uses:` 引用的 action 版本。
 
-## 版本与 v1 标签 / Version & v1 tag
+## 版本与主版本标签 / Version & major tag
 
-- 根目录 `VERSION` 记录中心仓版本（初始 `0.1.0`，必须严格递增，不能回退或保持不变地重发）。
-- 各仓库的可复用工作流引用 `@v1`（浮动主版本标签）。修改 `.github/workflows/` 后，**提升 `VERSION` 并合并到 `main`**，`Update v1 Tag` 工作流会校验所有工作流 YAML 并把 `v1` 移到该提交；不提升 `VERSION` 的模板/文档改动不会移动 `v1`。
-- 需要手动重打时，在 Actions 里运行 `Update v1 Tag`（`workflow_dispatch`），`force=true` 可在 `VERSION` 未递增时强制移动。
-- 破坏性变更（改/删必填 input、改 caller 事件或权限等）：不要靠移动 `v1`，应新建 `v2` 标签并让各仓库逐步迁移；`v1` 保持指向旧提交。
-- 实现：`.github/workflows/update-v1-tag.yml` + `.github/scripts/update-v1-tag.sh`。
+- 根目录 `VERSION` 记录中心仓版本（当前 `1.0.0`，必须严格递增，不能回退或保持不变地重发），其**主版本号与浮动标签一一对应**：`1.*.*` → `v1`、`2.*.*` → `v2`，以此类推。
+- 各仓库的可复用工作流引用所需主版本的浮动标签（当前为 `@v1`）。修改 `.github/workflows/` 后，**提升 `VERSION` 并合并到 `main`**，`Update Major Tag` 工作流会校验所有工作流 YAML，并把 `VERSION` 当前主版本对应的 `vN` 标签移到该提交；不提升 `VERSION` 的模板/文档改动不会移动任何标签。
+- 需要手动重打时，在 Actions 里运行 `Update Major Tag`（`workflow_dispatch`），`force=true` 可在 `VERSION` 未递增时强制移动当前主版本标签。
+- 破坏性变更（改/删必填 input、改 caller 事件或权限等）：将 `VERSION` 升到下一个主版本（如 `1.4.0` → `2.0.0`），合并后会自动创建并移动 `v2`，原 `v1` 标签保持冻结、指向旧提交；各仓库再逐步把 `@v1` 迁到 `@v2`。
+- 实现：`.github/workflows/update-major-tag.yml` + `.github/scripts/update-major-tag.sh`。
