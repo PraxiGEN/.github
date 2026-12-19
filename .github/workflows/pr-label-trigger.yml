@@ -1,0 +1,13 @@
+name: Reusable PR Label Trigger
+
+on:
+  workflow_call:
+
+jobs:
+  signal:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Emit trigger
+        run: |
+          echo "PR #${{ github.event.pull_request.number }} ready for labeling"
