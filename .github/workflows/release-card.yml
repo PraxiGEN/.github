@@ -52,11 +52,15 @@ jobs:
           fi
           OLD_VER=${LATEST_TAG#v}
 
+          # 历史卡片 tag 带 -lit 后缀（如 v1.1.4-lit），比较前剔除
+          NEW_VER_CMP=${NEW_VER%-lit}
+          OLD_VER_CMP=${OLD_VER%-lit}
+
           echo "检测到新版本: $NEW_VER"
           echo "检测到旧版本: $OLD_VER"
 
           python3 -m pip install --quiet packaging
-          IS_INCREASED=$(python3 -c "from packaging import version; print(version.parse('$NEW_VER') > version.parse('$OLD_VER'))")
+          IS_INCREASED=$(python3 -c "from packaging import version; print(version.parse('$NEW_VER_CMP') > version.parse('$OLD_VER_CMP'))")
 
           if [ "$IS_INCREASED" = "True" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
