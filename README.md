@@ -18,7 +18,7 @@ This repository provides the default community health files for the `PraxiGEN` a
 - 仓库**自带**同类文件时优先使用自带文件；`ISSUE_TEMPLATE` 更严格——仓库自己的 `.github/ISSUE_TEMPLATE` 目录下只要有任意文件（含 `config.yml`），默认 Issue 模板整体不生效。
 - 默认文件不进入各仓库的克隆、打包与下载。
 - Issue 模板中使用的 `enhancement` 标签需在目标仓库中已存在。
-- 工作流（CI）不在本仓库，统一由 [`PraxiGEN/ha-ci`](https://github.com/PraxiGEN/ha-ci) 提供。
+- 统一 CI 可复用工作流也托管在本仓库的 `.github/workflows/` 下（`on: workflow_call`），各仓库通过薄壳 caller 调用，例如 `uses: PraxiGEN/.github/.github/workflows/pr-validate.yml@v1`。
 
 ## 修改默认模板 / Changing defaults
 
