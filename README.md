@@ -16,6 +16,8 @@ This repository provides the default community health files for the `PraxiGEN` a
 | `CONTRIBUTING.md` | 贡献指南（Issue / PR 约定） |
 | `SUPPORT.md` | 获取支持的渠道说明 |
 | `default.json` | Renovate 中央预设（各仓 `extends` 引用） |
+| `renovate-config.json` | Renovate onboarding 别名预设（转发至 `default.json`，供新仓库自动发现） |
+| `renovate.json` | 本仓库自身的 Renovate 配置（自举继承中央预设，更新 `uses:` 中的 action 版本） |
 
 ## 生效规则 / How it works
 
@@ -39,3 +41,6 @@ This repository provides the default community health files for the `PraxiGEN` a
 ```
 
 如个别仓库需要偏离（例如忽略某些依赖），在自身配置中追加覆盖项即可。
+
+- **新仓库 onboarding 自动发现**：Renovate 首次 onboarding 某个仓库时，会自动查找账号下 `.github` 仓库中的 `renovate-config.json`，因此新仓库会被自动建议 `extends: ["local>PraxiGEN/.github:renovate-config"]`；本仓库该文件仅转发到 `default.json`，配置仍只在 `default.json` 一处维护。
+- **本仓库自身**：根目录 `renovate.json` 同样继承 `github>PraxiGEN/.github`，用于自动升级可复用工作流中 `uses:` 引用的 action 版本。
