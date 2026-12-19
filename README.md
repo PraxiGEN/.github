@@ -12,6 +12,10 @@ This repository provides the default community health files for the `PraxiGEN` a
 | `.github/ISSUE_TEMPLATE/feature_request.yml` | 功能建议表单 |
 | `.github/ISSUE_TEMPLATE/config.yml` | 模板选择器配置（禁用空白 Issue） |
 | `.github/PULL_REQUEST_TEMPLATE.md` | PR 描述模板 |
+| `SECURITY.md` | 安全策略（私密漏洞报告指引） |
+| `CONTRIBUTING.md` | 贡献指南（Issue / PR 约定） |
+| `SUPPORT.md` | 获取支持的渠道说明 |
+| `default.json` | Renovate 中央预设（各仓 `extends` 引用） |
 
 ## 生效规则 / How it works
 
@@ -23,3 +27,15 @@ This repository provides the default community health files for the `PraxiGEN` a
 ## 修改默认模板 / Changing defaults
 
 直接修改本仓库文件即可生效于所有未覆盖默认文件的仓库；改动前请确认对集成与卡片两类仓库的措辞均适用。
+
+## Renovate 中央预设 / Central Renovate preset
+
+各仓库的 Renovate 配置只需引用本仓库根目录的 `default.json`：
+
+```json
+{
+  "extends": ["github>PraxiGEN/.github"]
+}
+```
+
+如个别仓库需要偏离（例如忽略某些依赖），在自身配置中追加覆盖项即可。
