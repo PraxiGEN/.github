@@ -1,0 +1,48 @@
+name: Update v1 Tag
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - VERSION
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Force moving v1 even if VERSION did not increase
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-v1-tag
+  cancel-in-progress: false
+
+jobs:
+  retag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Validate workflow YAML
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 - <<'PY'
+          import glob
+          import yaml
+
+          for f in sorted(glob.glob(".github/workflows/*.y*ml")):
+              with open(f, encoding="utf-8") as fh:
+                  yaml.safe_load(fh)
+              print("OK", f)
+          PY
+
+      - name: Update v1 tag
+        env:
+          FORCE: ${{ inputs.force }}
+        run: bash .github/scripts/update-v1-tag.sh

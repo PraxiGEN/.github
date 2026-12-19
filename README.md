@@ -18,6 +18,7 @@ This repository provides the default community health files for the `PraxiGEN` a
 | `default.json` | Renovate 中央预设（各仓 `extends` 引用） |
 | `renovate-config.json` | Renovate onboarding 别名预设（转发至 `default.json`，供新仓库自动发现） |
 | `renovate.json` | 本仓库自身的 Renovate 配置（自举继承中央预设，更新 `uses:` 中的 action 版本） |
+| `VERSION` | 本仓库版本号（semver，初始 `0.1.0`，只增不减），递增后自动移动 `v1` 标签 |
 
 ## 生效规则 / How it works
 
@@ -44,3 +45,11 @@ This repository provides the default community health files for the `PraxiGEN` a
 
 - **新仓库 onboarding 自动发现**：Renovate 首次 onboarding 某个仓库时，会自动查找账号下 `.github` 仓库中的 `renovate-config.json`，因此新仓库会被自动建议 `extends: ["local>PraxiGEN/.github:renovate-config"]`；本仓库该文件仅转发到 `default.json`，配置仍只在 `default.json` 一处维护。
 - **本仓库自身**：根目录 `renovate.json` 同样继承 `github>PraxiGEN/.github`，用于自动升级可复用工作流中 `uses:` 引用的 action 版本。
+
+## 版本与 v1 标签 / Version & v1 tag
+
+- 根目录 `VERSION` 记录中心仓版本（初始 `0.1.0`，必须严格递增，不能回退或保持不变地重发）。
+- 各仓库的可复用工作流引用 `@v1`（浮动主版本标签）。修改 `.github/workflows/` 后，**提升 `VERSION` 并合并到 `main`**，`Update v1 Tag` 工作流会校验所有工作流 YAML 并把 `v1` 移到该提交；不提升 `VERSION` 的模板/文档改动不会移动 `v1`。
+- 需要手动重打时，在 Actions 里运行 `Update v1 Tag`（`workflow_dispatch`），`force=true` 可在 `VERSION` 未递增时强制移动。
+- 破坏性变更（改/删必填 input、改 caller 事件或权限等）：不要靠移动 `v1`，应新建 `v2` 标签并让各仓库逐步迁移；`v1` 保持指向旧提交。
+- 实现：`.github/workflows/update-v1-tag.yml` + `.github/scripts/update-v1-tag.sh`。

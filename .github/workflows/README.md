@@ -8,6 +8,8 @@ uses: PraxiGEN/.github/.github/workflows/<file>.yml@v1
 ```
 
 > 两个 `.github` 分别是仓库名与仓库内的标准 workflow 目录，属 GitHub 固定语法；引用必须用 tag（`@v1`），不要用 `@main`。
+>
+> 本目录另有维护用工作流 `update-v1-tag.yml`（非 `workflow_call`）：`VERSION` 递增合并到 `main` 时校验 YAML 并移动浮动标签 `v1`，详见仓库根 `README.md`「版本与 v1 标签」。
 
 ## 清单 / Workflow list
 
