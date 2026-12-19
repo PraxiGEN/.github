@@ -1,0 +1,61 @@
+name: 🐛 Bug Report / 报告问题
+description: Report a bug / 报告问题
+
+body:
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / 问题描述
+      description: |
+        Describe what happened.
+        描述发生的问题。
+    validations:
+      required: true
+
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant Version / Home Assistant 版本
+      description: |
+        Settings → About
+        设置 → 关于 Home Assistant
+      placeholder: "2026.3.0"
+    validations:
+      required: true
+
+  - type: input
+    id: component_version
+    attributes:
+      label: Integration / Card Version / 集成或卡片版本
+      description: |
+        Found in Settings → Devices & services → Integration, or in the installed card resource.
+        可在 设置 → 设备与服务 → 集成 页面，或已安装的卡片资源中查看。
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Information / 其他说明
+      description: |
+        Provide any additional information, including:
+        - Relevant YAML configuration (integration configuration or card YAML)
+        - Screenshots
+        - Logs (Home Assistant logs or browser console logs)
+        - Other useful details
+
+        请提供其他相关信息，包括：
+        - 相关 YAML 配置（集成配置或卡片 YAML）
+        - 截图
+        - 日志（Home Assistant 日志或浏览器控制台日志）
+        - 其他有帮助的信息
+      placeholder: |
+        ```yaml
+        # Relevant YAML configuration
+        ```
+
+        Screenshots / Logs:
+        Paste screenshots or logs here.
+        请在此处粘贴截图或日志。
