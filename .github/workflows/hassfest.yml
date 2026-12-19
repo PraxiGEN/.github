@@ -1,0 +1,11 @@
+name: Reusable hassfest Validation
+
+on:
+  workflow_call:
+
+jobs:
+  validate:
+    runs-on: "ubuntu-latest"
+    steps:
+      - uses: "actions/checkout@v7"
+      - uses: home-assistant/actions/hassfest@master

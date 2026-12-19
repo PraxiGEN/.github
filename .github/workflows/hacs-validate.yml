@@ -1,0 +1,21 @@
+name: Reusable HACS Validation
+
+on:
+  workflow_call:
+    inputs:
+      category:
+        description: HACS repository category (integration / plugin)
+        required: false
+        type: string
+        default: integration
+
+permissions: {}
+
+jobs:
+  validate-hacs:
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: HACS validation
+        uses: "hacs/action@main"
+        with:
+          category: ${{ inputs.category }}
