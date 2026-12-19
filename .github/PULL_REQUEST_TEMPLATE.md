@@ -20,8 +20,8 @@ Related Issue / 关联 Issue: #123
 <!-- Please provide test environment. / 请填写测试环境。
  -->
 
-- HA Version / HA版本: 
-- Integration / Card Version / 集成或卡片版本: 
+- Environment / 测试环境: <!-- e.g. Home Assistant 2026.12 / Windows 11 + Chrome 140 -->
+- Version / 版本: <!-- e.g. integration 1.0.0 / card 1.0.0 -->
 - Test Result / 测试结果: 
 
 ## Checklist / 自检清单
